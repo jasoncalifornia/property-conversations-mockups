@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Property Conversations — Clear Desk Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f3f5;
+      --bg-elevated: #ffffff;
+      --ink: #1c2430;
+      --ink-muted: #44505c;
+      --brand: #1c2430;
+      --accent: #215f8a;
+      --accent-hover: #1a4d70;
+      --band: #e7ebf0;
+      --band-deep: #24344a;
+      --line: #c5ccd6;
+      --focus-gold: #9a8148;
+      --on-accent: #ffffff;
+      --on-deep: #f2f3f5;
+      --hero-scrim: linear-gradient(90deg, rgba(20, 28, 40, 0.9) 0%, rgba(20, 28, 40, 0.62) 42%, rgba(20, 28, 40, 0.22) 72%, transparent 90%);
+      --max: 1160px;
+      --font-display: "Source Serif 4", "Iowan Old Style", serif;
+      --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, .btn:focus-visible, .path:focus-visible, .start:focus-visible {
+      outline: 3px solid #9a8148;
+      outline-offset: 3px;
+    }
+
+    .back-bar {
+      display: flex; justify-content: center; gap: 0.35rem; flex-wrap: wrap;
+      padding: 0.7rem 1rem; background: #1a2433; color: #c5ccd6;
+      font-size: 0.9rem; font-weight: 700;
+    }
+    .back-bar a { color: #fff; }
+    .site-header {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .site-header__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav a:hover { color: var(--brand); }
+    .nav-toggle {
+      display: none;
+      min-height: 44px;
+      min-width: 44px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hero {
+      min-height: min(78vh, 640px);
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        var(--hero-scrim),
+        url("../assets/images/clear-hero.jpg") center/cover no-repeat;
+    }
+    .hero__inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4.5rem 1.25rem 4.5rem 8%;
+    }
+    .hero__copy { max-width: 26rem; }
+    .hero__brand {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 0.75rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0;
+    }
+    .hero__brand, .hero__support { text-shadow: 0 1px 16px rgba(0,0,0,.35); color: #fff; }
+    .hero__rule {
+      width: 2.25rem;
+      height: 2px;
+      background: var(--focus-gold);
+      border: 0;
+      margin: 1.1rem 0 0;
+    }
+    .hero__support {
+      margin: 1rem 0 0;
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+    .cta-group { margin-top: 1.5rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.85rem 1.55rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--on-accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: 1.5px solid transparent;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn--ghost {
+      background: transparent;
+      border-color: rgba(255,255,255,0.7);
+      color: #fff;
+    }
+    .btn--ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn--outline {
+      background: transparent;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .btn--outline:hover { background: var(--brand); color: #fff; }
+    .btn--on-deep { background: #fff; color: var(--band-deep); }
+    .btn--on-deep:hover { background: var(--bg); color: var(--band-deep); }
+    .hero-link { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+    .cta-micro { margin: 0.7rem 0 0; font-size: 1rem; font-weight: 700; color: #eef2f6; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+    .section { padding: 4.25rem 1.25rem; }
+    .section__inner { max-width: var(--max); margin: 0 auto; }
+    .section h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      color: var(--brand);
+      margin: 0 0 0.75rem;
+    }
+    .section__lead {
+      margin: 0 0 2rem;
+      color: var(--ink-muted);
+      max-width: 38rem;
+      font-size: 1.1rem;
+    }
+    .starts { display: grid; gap: 0; }
+    .start {
+      display: block;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+    }
+    .start:first-child { border-top: 1px solid var(--line); }
+    .start:hover .start__label { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    .start__label {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+    .start__desc { margin: 0.35rem 0 0; color: var(--ink-muted); font-size: 1rem; }
+    .band { background: var(--band); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .step__num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 0 0 0.4rem;
+    }
+    .step h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin: 0 0 0.4rem;
+    }
+    .step p { margin: 0; color: var(--ink-muted); }
+    .about {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .photo-note { margin: 0.45rem 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-muted); }
+    .about__photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+    .creds {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+    .section__actions { margin-top: 2rem; }
+    .closing {
+      background: var(--band-deep);
+      color: var(--on-deep);
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+    }
+    .closing h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      margin: 0 0 0.75rem;
+      color: #fff;
+    }
+    .closing p {
+      margin: 0 auto 1.75rem;
+      max-width: 32rem;
+      font-size: 1.15rem;
+      color: #dde3ea;
+    }
+    .site-footer {
+      background: var(--ink);
+      color: #b8c0cb;
+      padding: 2rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .site-footer__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-footer strong { color: #f2f3f5; }
+    @media (max-width: 860px) {
+      .nav { display: none; }
+      .nav.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        left: 0; right: 0; top: 100%;
+        background: var(--bg-elevated);
+        padding: 1rem 1.25rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        gap: 0.85rem;
+      }
+      .nav-toggle { display: inline-flex; }
+      .site-header { position: relative; }
+      .hero { min-height: 420px; }
+      .hero__inner { padding: 3.25rem 1.25rem; }
+      .steps { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .photo-note { margin: 0.45rem 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-muted); }
+    .about__photo { max-width: 280px; }
+    }
+      .is-embed .back-bar { display: none; }
+  </style>
+</head>
+<body>
+  <div class="back-bar"><a href="../gallery.html">← Gallery</a> · <a href="../index.html">Why these designs</a></div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" href="#">Property Conversations</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav" id="primary-nav">
+        <a href="#start-here">Start here</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#talk">Let’s talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="hero__brand">Property Conversations</p>
+        <h1>You’ve owned your property for years.</h1>
+        <hr class="hero__rule" />
+        <p class="hero__support">Let’s look at whether it still fits—and what else might be possible.</p>
+        <div class="cta-group">
+          <a class="btn btn--on-deep" href="#talk">Let’s talk</a>
+          <p class="cta-micro">About 20 minutes · No decision required</p>
+          <p class="cta-micro"><a class="hero-link" href="#approach">What to expect</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start-here">
+    <div class="section__inner">
+      <h2>Choose your starting point</h2>
+      <p class="section__lead">Pick the path that matches where you are today.</p>
+      <div class="starts">
+        <a class="start" href="#approach">
+          <span class="start__label">Life with your property</span>
+          <p class="start__desc">Priorities have shifted. Let’s see whether the property still fits.</p>
+        </a>
+        <a class="start" href="#approach">
+          <span class="start__label">Options to explore</span>
+          <p class="start__desc">Keep, sell, exchange, or reduce day-to-day responsibilities.</p>
+        </a>
+        <a class="start" href="#talk">
+          <span class="start__label">Probate &amp; inherited property</span>
+          <p class="start__desc">Practical guidance when you’re helping settle a loved one’s property.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="approach">
+    <div class="section__inner">
+      <h2>My approach</h2>
+      <p class="section__lead">It starts with a conversation, not a decision.</p>
+      <div class="steps">
+        <div class="step">
+          <p class="step__num">01</p>
+          <h3>Listen first</h3>
+          <p>Share what’s changing—or what you’re simply curious about.</p>
+        </div>
+        <div class="step">
+          <p class="step__num">02</p>
+          <h3>Map the options</h3>
+          <p>We’ll look at keep, sell, and alternatives in plain language.</p>
+        </div>
+        <div class="step">
+          <p class="step__num">03</p>
+          <h3>Coordinate carefully</h3>
+          <p>When useful, your advisor works with your planner, tax, and estate advisors.</p>
+        </div>
+      </div>
+      <div class="section__actions">
+        <a class="btn" href="#talk">Schedule a time to talk</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section__inner about">
+      <div>
+        <img
+          class="about__photo"
+          src="../assets/images/nancy-portrait.jpg"
+          alt="Stand-in portrait placeholder"
+          width="560"
+          height="700"
+        />
+        <p class="photo-note">Stand-in photo. Placeholder only.</p>
+      </div>
+      <div>
+        <h2>About</h2>
+        <p>Your advisor helps long-term California property owners and families think through keep, sell, exchange, and probate questions—without rushing a decision.</p>
+        <p class="creds">
+          Advisor name, REALTOR®<br />
+          DRE #XXXXXXX<br />
+          Sample brokerage (placeholder)<br />
+          Equal Housing Opportunity
+        </p>
+        <div class="section__actions">
+          <a class="btn btn--outline" href="#talk">Talk with your advisor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="talk">
+    <h2>Let’s start a conversation</h2>
+    <p>You don’t need a plan yet. We can start with whatever’s on your mind.</p>
+    <a class="btn btn--on-deep" href="#">Let’s talk</a>
+    <p class="cta-micro">Or call · A straightforward conversation</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <strong>Advisor name | DRE #XXXXXXX</strong><br />
+        Sample brokerage · Equal Housing Opportunity
+      </div>
+      <div>© 2026 Property Conversations · Sample mockup</div>
+    </div>
+  </footer>
+
+  <script>
+    if (new URLSearchParams(location.search).has("embed")) {
+      document.documentElement.classList.add("is-embed");
+    }
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.querySelector(".nav");
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  </script>
+</body>
+</html>

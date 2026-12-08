@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homepage gallery · Property Conversations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e6eeea;
+      --ink: #142421;
+      --ink-muted: #334742;
+      --brand: #1a433c;
+      --accent: #24648f;
+      --line: #a8b9b4;
+      --surface: rgba(247, 250, 248, 0.95);
+      --focus: #b8923f;
+      --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+      --font-body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 480px at 10% -10%, #cfe0d9 0%, transparent 55%),
+        radial-gradient(800px 420px at 100% 0%, #c9d8e4 0%, transparent 50%),
+        #e6eeea;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, .btn:focus-visible, .pill:focus-visible, .nav-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .shell {
+      width: min(1200px, calc(100% - 1.5rem));
+      margin: 0 auto;
+      padding: 0.7rem 0 2rem;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.55rem;
+    }
+    .eyebrow {
+      margin: 0 0 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      color: var(--brand);
+      letter-spacing: -0.02em;
+    }
+    .meta-line {
+      margin: 0.25rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .meta-line .rec {
+      margin-left: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      vertical-align: middle;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.55rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+    .btn:hover { background: #12332e; color: #fff; }
+    .btn--ghost {
+      background: transparent;
+      color: var(--brand);
+      border-color: var(--line);
+    }
+    .btn--ghost:hover { border-color: var(--accent); background: var(--surface); color: var(--brand); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .chooser {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.3rem;
+      width: fit-content;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .pill {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--brand);
+      color: #fff;
+    }
+    .nav-btns { display: flex; gap: 0.4rem; }
+    .nav-btn {
+      appearance: none;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--brand);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stage {
+      background: #0f201e;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #16312d;
+      box-shadow: 0 24px 50px rgba(20, 36, 33, 0.16);
+      animation: rise 420ms ease both;
+    }
+    .stage.is-phone { max-width: 390px; margin-inline: auto; }
+    .chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.85rem;
+      background: linear-gradient(180deg, #244843, #1a3632);
+      color: #d7e4df;
+      font-size: 0.78rem;
+    }
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #7aa39a;
+    }
+    .dot:nth-child(2) { background: #c4a35a; }
+    .dot:nth-child(3) { background: #8eb4c9; }
+    .url { margin-left: 0.35rem; opacity: 0.92; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .frame-wrap {
+      background: #f7faf8;
+      height: calc(100vh - 10.5rem);
+      min-height: 560px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+      display: block;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage { animation: none; }
+    }
+    @media (max-width: 720px) {
+      .chooser { width: 100%; border-radius: 14px; }
+      .chooser .pill { flex: 1 1 auto; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow"><a href="./index.html" style="color:inherit;text-decoration:none">← Why these designs</a></p>
+        <h1 id="stageTitle">Fog &amp; Cypress <span class="rec" id="recBadge">Recommended</span></h1>
+        <p class="meta-line" id="stageDesc">Fraunces + Atkinson Hyperlegible · mist / cypress / bay blue</p>
+      </div>
+      <div class="actions">
+        <a class="btn" id="openLive" href="./pages/fog-and-cypress.html" target="_blank" rel="noopener">Open full page</a>
+        <a class="btn btn--ghost" href="./index.html">Intro</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="chooser" role="tablist" aria-label="Homepage directions">
+        <button class="pill" type="button" role="tab" aria-pressed="true" data-key="fog">Fog &amp; Cypress</button>
+        <button class="pill" type="button" role="tab" aria-pressed="false" data-key="sun">Sunroom Meeting</button>
+        <button class="pill" type="button" role="tab" aria-pressed="false" data-key="clear">Clear Desk Advisor</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center">
+        <div class="chooser" role="group" aria-label="Preview width">
+          <button class="pill" type="button" id="viewDesk" aria-pressed="true">Desk</button>
+          <button class="pill" type="button" id="viewPhone" aria-pressed="false">Phone</button>
+        </div>
+        <div class="nav-btns">
+          <button class="nav-btn" type="button" id="prev" aria-label="Previous">‹</button>
+          <button class="nav-btn" type="button" id="next" aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="chrome" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="url" id="chromeUrl">propertyconversations.com · Fog &amp; Cypress</span>
+      </div>
+      <div class="frame-wrap">
+        <iframe id="frame" title="Fog & Cypress homepage preview" src="./pages/fog-and-cypress.html?embed=1"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const directions = [
+      {
+        key: "fog",
+        label: "Fog & Cypress",
+        recommended: true,
+        desc: "Fraunces + Atkinson Hyperlegible · mist / cypress / bay blue",
+        page: "./pages/fog-and-cypress.html",
+        chrome: "propertyconversations.com · Fog & Cypress"
+      },
+      {
+        key: "sun",
+        label: "Sunroom Meeting",
+        recommended: false,
+        desc: "Literata + Nunito Sans · daylight leaf green / lake blue",
+        page: "./pages/sunroom-meeting.html",
+        chrome: "propertyconversations.com · Sunroom Meeting"
+      },
+      {
+        key: "clear",
+        label: "Clear Desk Advisor",
+        recommended: false,
+        desc: "Source Serif 4 + Source Sans 3 · ink / stone / signal blue",
+        page: "./pages/clear-desk-advisor.html",
+        chrome: "propertyconversations.com · Clear Desk Advisor"
+      }
+    ];
+
+    let index = 0;
+    const frame = document.getElementById("frame");
+    const stage = document.getElementById("stage");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageDesc = document.getElementById("stageDesc");
+    const chromeUrl = document.getElementById("chromeUrl");
+    const openLive = document.getElementById("openLive");
+    const pills = [...document.querySelectorAll('[role="tablist"] .pill')];
+    const viewDesk = document.getElementById("viewDesk");
+    const viewPhone = document.getElementById("viewPhone");
+
+    function render(i) {
+      index = (i + directions.length) % directions.length;
+      const d = directions[index];
+      stage.style.animation = "none";
+      void stage.offsetWidth;
+      stage.style.animation = "rise 420ms ease both";
+      frame.src = d.page + "?embed=1";
+      frame.title = d.label + " homepage preview";
+      stageTitle.innerHTML = d.recommended
+        ? `${d.label} <span class="rec">Recommended</span>`
+        : d.label;
+      stageDesc.textContent = d.desc;
+      chromeUrl.textContent = d.chrome;
+      openLive.href = d.page;
+      openLive.textContent = `Open ${d.label}`;
+      pills.forEach((pill) => {
+        pill.setAttribute("aria-pressed", pill.dataset.key === d.key ? "true" : "false");
+      });
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const i = directions.findIndex((d) => d.key === pill.dataset.key);
+        if (i >= 0) render(i);
+      });
+    });
+    document.getElementById("prev").addEventListener("click", () => render(index - 1));
+    document.getElementById("next").addEventListener("click", () => render(index + 1));
+    viewDesk.addEventListener("click", () => {
+      stage.classList.remove("is-phone");
+      viewDesk.setAttribute("aria-pressed", "true");
+      viewPhone.setAttribute("aria-pressed", "false");
+    });
+    viewPhone.addEventListener("click", () => {
+      stage.classList.add("is-phone");
+      viewPhone.setAttribute("aria-pressed", "true");
+      viewDesk.setAttribute("aria-pressed", "false");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") render(index - 1);
+      if (e.key === "ArrowRight") render(index + 1);
+    });
+  </script>
+</body>
+</html>

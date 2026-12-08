@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Property Conversations — Fog &amp; Cypress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e8efeb;
+      --bg-elevated: #f7faf8;
+      --ink: #142421;
+      --ink-muted: #334742;
+      --brand: #1a433c;
+      --accent: #24648f;
+      --accent-hover: #1b5175;
+      --band: #d3e0e5;
+      --line: #a8b9b4;
+      --focus: #b8923f;
+      --on-accent: #ffffff;
+      --hero-scrim: linear-gradient(100deg, rgba(8, 20, 18, 0.94) 0%, rgba(8, 20, 18, 0.84) 36%, rgba(8, 20, 18, 0.5) 62%, rgba(8, 20, 18, 0.28) 100%);
+      --max: 1160px;
+      --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+      --font-body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -5%, #d5e5df 0%, transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, #d0dde6 0%, transparent 50%),
+        var(--bg);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, .btn:focus-visible, .path:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    a:hover { color: var(--accent-hover); }
+
+    .site-header {
+      background: rgba(247, 250, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .site-header__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+      color: var(--brand);
+      text-decoration: none;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    .wordmark:hover { color: var(--brand); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .nav a:hover { color: var(--brand); }
+    .nav-toggle {
+      display: none;
+      min-height: 44px;
+      min-width: 44px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: min(82vh, 680px);
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        var(--hero-scrim),
+        url("../assets/images/fog-hero.jpg") center/cover no-repeat;
+    }
+    .hero__inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4.75rem 1.25rem 4.75rem 8%;
+    }
+    .hero__copy {
+      max-width: 24rem;
+      animation: rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero__brand {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.9rem;
+      color: #fff;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: #fff;
+    }
+    .hero__support {
+      margin: 1.05rem 0 0;
+      font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+      line-height: 1.35;
+      color: #f3f7f5;
+    }
+    .hero__rule {
+      width: 2.25rem;
+      height: 2px;
+      background: var(--focus);
+      margin: 1.2rem 0 0;
+      border: 0;
+    }
+    .cta-group { margin-top: 1.55rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.9rem 1.7rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--on-accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08rem;
+      border: none;
+      box-shadow: 0 10px 28px rgba(15, 32, 30, 0.22);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-hover); color: var(--on-accent); transform: translateY(-1px); }
+    .btn--ghost {
+      background: transparent;
+      color: var(--brand);
+      border: 1.5px solid var(--brand);
+      box-shadow: none;
+    }
+    .btn--ghost:hover { background: var(--brand); color: #fff; }
+    .btn--on-dark {
+      background: #fff;
+      color: var(--brand);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    }
+    .btn--on-dark:hover { background: #eef4f1; color: var(--brand); }
+    .cta-micro {
+      margin: 0.75rem 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e8f0ec;
+    }
+    .hero .cta-micro { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+
+    .section { padding: 4.5rem 1.25rem; }
+    .section__inner { max-width: var(--max); margin: 0 auto; }
+    .section h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.8rem, 3.1vw, 2.45rem);
+      line-height: 1.18;
+      color: var(--brand);
+      margin: 0 0 0.8rem;
+      letter-spacing: -0.015em;
+    }
+    .section__lead {
+      margin: 0 0 2.1rem;
+      color: var(--ink-muted);
+      font-size: 1.12rem;
+      max-width: 38rem;
+    }
+    .paths { display: grid; gap: 0; }
+    .path {
+      display: block;
+      padding: 1.2rem 0.2rem;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: padding-left 0.2s ease;
+    }
+    .path:last-child { border-bottom: 1px solid var(--line); }
+    .path:hover { color: var(--brand); padding-left: 0.35rem; }
+    .path__label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .path__label::after { content: " →"; color: var(--accent); }
+    .path__desc { margin: 0; color: var(--ink-muted); font-size: 1.05rem; }
+
+    .band { background: linear-gradient(180deg, #d9e5e9 0%, #d2e0e4 100%); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .step__num {
+      margin: 0 0 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .step h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+    .step p { margin: 0; color: var(--ink-muted); font-size: 1.05rem; }
+    .section__actions { margin-top: 0.5rem; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .option h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--brand);
+    }
+    .option p { margin: 0; color: var(--ink-muted); font-size: 1.05rem; }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .photo-note { margin: 0.45rem 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-muted); }
+    .about__photo {
+      width: 100%;
+      border-radius: 4px;
+      object-fit: cover;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 18px 40px rgba(20, 36, 33, 0.14);
+      filter: saturate(0.78);
+    }
+    .about__name {
+      margin: 0 0 0.4rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+    .about p { color: var(--ink-muted); }
+    .about__creds { color: var(--ink-muted); line-height: 1.55; }
+
+    .closing {
+      padding: 4.75rem 1.25rem;
+      text-align: center;
+      background:
+        radial-gradient(700px 280px at 50% 0%, rgba(196, 163, 90, 0.18), transparent 60%),
+        linear-gradient(180deg, #1a433c 0%, #12332e 100%);
+      color: #f4f8f6;
+    }
+    .closing h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      margin: 0 0 0.85rem;
+      color: #fff;
+    }
+    .closing > p {
+      margin: 0 auto 1.6rem;
+      max-width: 32rem;
+      color: #e4ede9;
+      font-size: 1.12rem;
+    }
+    .closing .cta-micro { color: #d7e4df; font-weight: 700; }
+
+    .site-footer {
+      background: #0f1c1a;
+      color: #c5d0cc;
+      padding: 1.4rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .site-footer__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-footer strong { color: #eef2f0; font-weight: 700; }
+    .site-footer a { color: #eef2f0; }
+
+    .back-bar {
+      display: flex;
+      justify-content: center;
+      padding: 0.75rem 1rem;
+      background: #12332e;
+      color: #d7e4df;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .back-bar a { color: #fff; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__copy { animation: none; }
+    }
+
+    @media (max-width: 860px) {
+      .nav { display: none; }
+      .nav.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        left: 0; right: 0; top: 100%;
+        background: var(--bg-elevated);
+        padding: 1rem 1.25rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        gap: 0.85rem;
+      }
+      .nav-toggle { display: inline-flex; }
+      .site-header { position: relative; }
+      .hero__inner { padding: 3.25rem 1.25rem; }
+      .hero { min-height: 460px; }
+      .hero .btn { width: 100%; max-width: 22rem; }
+      .steps, .options-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about { grid-template-columns: 1fr; }
+      .photo-note { margin: 0.45rem 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-muted); }
+    .about__photo { max-width: 280px; }
+    }
+      .is-embed .back-bar { display: none; }
+  </style>
+</head>
+<body>
+  <div class="back-bar"><a href="../index.html">← All homepage directions</a></div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" href="#">Property Conversations</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav" id="primary-nav">
+        <a href="#start">How we start</a>
+        <a href="#options">Options</a>
+        <a href="#about">About</a>
+        <a href="#talk">Let’s talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="hero__brand">Property Conversations</p>
+        <h1>You’ve owned your property for years.</h1>
+        <p class="hero__support">Is it still right for the life you’re living today?</p>
+        <hr class="hero__rule" />
+        <div class="cta-group">
+          <a class="btn btn--on-dark" href="#talk">Let’s talk</a>
+          <p class="cta-micro">About 20 minutes · No decision required</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="section__inner">
+      <h2>You don’t have to know what comes next.</h2>
+      <p class="section__lead">Sometimes the best place to start is naming what’s on your mind.</p>
+      <div class="paths">
+        <a class="path" href="#options">
+          <span class="path__label">My property and my life no longer feel in sync</span>
+          <p class="path__desc">A calm look at how your property fits the life you’re living now.</p>
+        </a>
+        <a class="path" href="#options">
+          <span class="path__label">I want to understand keep, sell, or other paths</span>
+          <p class="path__desc">We’ll walk through what each option could mean—without pressure.</p>
+        </a>
+        <a class="path" href="#talk">
+          <span class="path__label">I’m helping with a loved one’s property</span>
+          <p class="path__desc">Guidance for probate and inherited property, at a thoughtful pace.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="section__inner">
+      <h2>It starts with a conversation, not a decision.</h2>
+      <p class="section__lead">About 20 minutes. No decision required.</p>
+      <div class="steps">
+        <div class="step">
+          <p class="step__num">01 · Talk</p>
+          <h3>Share what’s changing</h3>
+          <p>Or what you’re simply curious about. You don’t need a plan yet.</p>
+        </div>
+        <div class="step">
+          <p class="step__num">02 · Explore</p>
+          <h3>Look at the possibilities</h3>
+          <p>We’ll look at what keeping, selling, or alternatives could mean for you.</p>
+        </div>
+        <div class="step">
+          <p class="step__num">03 · Coordinate</p>
+          <h3>Work with your advisors</h3>
+          <p>When useful, your advisor works alongside your financial, tax, and estate advisors.</p>
+        </div>
+      </div>
+      <div class="section__actions">
+        <a class="btn" href="#talk">Schedule a time to talk</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="options">
+    <div class="section__inner">
+      <h2>There isn’t just one right answer.</h2>
+      <p class="section__lead">Keeping your property may be right. So might selling, exchanging, or reducing day-to-day responsibilities.</p>
+      <div class="options-grid">
+        <div class="option">
+          <h3>Keep</h3>
+          <p>Stay put with clearer eyes on costs, care, and long-term fit.</p>
+        </div>
+        <div class="option">
+          <h3>Sell</h3>
+          <p>Understand timing, preparation, and what a sale could unlock.</p>
+        </div>
+        <div class="option">
+          <h3>Explore alternatives</h3>
+          <p>Exchanges, reduced responsibility, or paths that ease day-to-day load.</p>
+        </div>
+      </div>
+      <div class="section__actions">
+        <a class="btn btn--ghost" href="#talk">Explore your options</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="about">
+    <div class="section__inner about">
+      <div>
+        <img
+          class="about__photo"
+          src="../assets/images/nancy-portrait.jpg"
+          alt="Stand-in portrait placeholder"
+          width="560"
+          height="700"
+        />
+        <p class="photo-note">Stand-in photo. Placeholder only.</p>
+      </div>
+      <div>
+        <p class="about__name">Advisor name</p>
+        <h2>A long-term advisor for property questions</h2>
+        <p>Your advisor helps long-term owners and families think through keep, sell, exchange, and probate questions—without rushing you into a decision. She coordinates with the professionals you already trust.</p>
+        <p class="about__creds">Advisor name, REALTOR®<br />DRE #XXXXXXX<br />Sample brokerage (placeholder)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="talk">
+    <h2>Let’s start a conversation</h2>
+    <p>You don’t need to have the answers yet. We can start with whatever’s on your mind.</p>
+    <a class="btn btn--on-dark" href="#">Let’s talk</a>
+    <p class="cta-micro">Or call · About 20 minutes · No decision required</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <strong>Advisor name | DRE #XXXXXXX</strong><br />
+        Sample brokerage · Equal Housing Opportunity
+      </div>
+      <div>© 2026 Property Conversations · Sample mockup</div>
+    </div>
+  </footer>
+
+  <script>
+    if (new URLSearchParams(location.search).has("embed")) {
+      document.documentElement.classList.add("is-embed");
+    }
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.querySelector(".nav");
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why these designs · Property Conversations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e6eeea;
+      --ink: #142421;
+      --ink-muted: #334742;
+      --brand: #1a433c;
+      --accent: #24648f;
+      --line: #a8b9b4;
+      --surface: rgba(247, 250, 248, 0.94);
+      --focus: #b8923f;
+      --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+      --font-body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+      --max: 760px;
+      --wide: 1080px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 12% -12%, #cfe0d9 0%, transparent 55%),
+        radial-gradient(900px 480px at 100% 0%, #c9d8e4 0%, transparent 52%),
+        linear-gradient(180deg, #eef4f0 0%, #e2ebe6 100%);
+    }
+    a { color: var(--accent); }
+    a:hover { color: #1b5175; }
+    a:focus-visible, button:focus-visible, .btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(238, 244, 240, 0.88);
+      border-bottom: 1px solid rgba(168, 185, 180, 0.55);
+    }
+    .top__inner {
+      width: min(var(--wide), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 0.9rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--brand);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .top-nav a { color: var(--ink-muted); text-decoration: none; }
+    .top-nav a:hover { color: var(--brand); }
+    .top-nav .cta {
+      color: #fff;
+      background: var(--brand);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+    }
+    .top-nav .cta:hover { background: #12332e; color: #fff; }
+
+    .hero {
+      width: min(var(--wide), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 3.25rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--brand);
+      max-width: 14ch;
+    }
+    .hero__lede {
+      margin: 1.1rem 0 0;
+      font-size: 1.2rem;
+      color: var(--ink-muted);
+      max-width: 34rem;
+    }
+    .hero__note {
+      margin: 0.95rem 0 0;
+      max-width: 34rem;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .hero__shot {
+      position: relative;
+      display: block;
+      min-height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: 0 18px 40px rgba(20, 36, 33, 0.14);
+    }
+    .hero__shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 320px;
+      display: block;
+    }
+    .hero__shot span {
+      position: absolute;
+      left: 1rem;
+      bottom: 0.9rem;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .btn:hover { background: #12332e; color: #fff; transform: translateY(-1px); }
+    .btn--ghost {
+      background: transparent;
+      color: var(--brand);
+      border-color: var(--line);
+    }
+    .btn--ghost:hover { border-color: var(--accent); background: var(--surface); color: var(--brand); }
+
+    .shell {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 0 0 4rem;
+    }
+    .section {
+      padding: 2.4rem 0;
+      border-top: 1px solid rgba(168, 185, 180, 0.65);
+    }
+    .section h2 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.6vw, 2rem);
+      color: var(--brand);
+      letter-spacing: -0.02em;
+    }
+    .section p { margin: 0 0 1rem; color: var(--ink-muted); }
+    .section p:last-child { margin-bottom: 0; }
+
+    .points {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .point {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+    .point:first-child { border-left: 3px solid var(--focus); }
+    .point h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .point p { margin: 0; font-size: 1.02rem; }
+
+    .dirs {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .dir {
+      display: grid;
+      grid-template-columns: 13.5rem 1fr;
+      gap: 1rem;
+      align-items: stretch;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .dir:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .dir__swatch {
+      min-height: 8.5rem;
+      background-size: cover;
+      background-position: center;
+    }
+    .dir__body { padding: 1rem 1rem 1rem 0; }
+    .dir__body h3 {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--brand);
+    }
+    .dir__body p { margin: 0; font-size: 0.98rem; color: var(--ink-muted); }
+    .dir__meta {
+      margin: 0 0 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .dir--fog .dir__swatch { background-image: linear-gradient(180deg, rgba(10,24,22,.05), rgba(10,24,22,.28)), url("./assets/images/fog-hero.jpg"); }
+    .dir--sun .dir__swatch { background-image: linear-gradient(180deg, rgba(36,48,40,.05), rgba(36,48,40,.28)), url("./assets/images/sunroom-hero.jpg"); }
+    .dir--clear .dir__swatch { background-image: linear-gradient(180deg, rgba(28,36,48,.05), rgba(28,36,48,.28)), url("./assets/images/clear-hero.jpg"); }
+
+    .process {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.15rem 0 0;
+      padding: 0;
+      counter-reset: step;
+    }
+    .process li {
+      list-style: none;
+      position: relative;
+      padding: 0.95rem 1rem 0.95rem 3.4rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink-muted);
+    }
+    .process li::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 0.9rem;
+      top: 0.95rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .callout {
+      margin-top: 1.4rem;
+      padding: 1.2rem 1.25rem;
+      border-left: 3px solid var(--focus);
+      background: linear-gradient(90deg, rgba(184, 146, 63, 0.12), transparent 70%);
+      border-radius: 0 12px 12px 0;
+      color: var(--ink);
+    }
+    .callout strong { color: var(--brand); }
+
+    .foot {
+      width: min(var(--wide), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 2.5rem;
+      border-top: 1px solid rgba(168, 185, 180, 0.65);
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .top { position: static; }
+      .hero { grid-template-columns: 1fr; padding-top: 2.25rem; gap: 1.5rem; }
+      .hero__shot img { min-height: 200px; }
+      .dir { grid-template-columns: 1fr; }
+      .dir__swatch { min-height: 9rem; }
+      .dir__body { padding: 0.85rem 1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="./index.html">Property Conversations</a>
+      <nav class="top-nav" aria-label="Site">
+        <a href="#why">Why these designs</a>
+        <a href="#good">What’s strong</a>
+        <a href="#made">What went into it</a>
+        <a class="cta" href="./gallery.html">Open the gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <p class="eyebrow">Recommended direction</p>
+      <h1>Fog &amp; Cypress is the one.</h1>
+      <p class="hero__lede">
+        Long-time owners are not here to search houses. The page asks whether the property still fits, says the talk is about 20 minutes, and lets them leave without deciding. Fog is the most local and the easiest to read. Sunroom is warmer. Clear Desk is more formal.
+      </p>
+      <div class="actions">
+        <a class="btn" href="./pages/fog-and-cypress.html">Open Fog &amp; Cypress</a>
+        <a class="btn btn--ghost" href="./gallery.html">Compare all three</a>
+      </div>
+      <p class="hero__note">The portrait is a stand-in. The Fog photo is a modern glass house, not coastal fog. Judge the type and the layout. Swap both pictures before this is real. Name, license, and brokerage on the mockups are placeholders—not real credentials.</p>
+    </div>
+    <a class="hero__shot" href="./pages/fog-and-cypress.html">
+      <img src="./assets/images/fog-hero.jpg" alt="Stand-in hero photo for Fog and Cypress: a modern glass house at dusk" />
+      <span>Fog &amp; Cypress</span>
+    </a>
+  </section>
+
+  <main class="shell">
+    <section class="section" id="why">
+      <h2>Why use these designs</h2>
+      <p>
+        Most agent homepages open with search, a home-value box, or “book now.” Visitors are in a different moment. They have owned a property for a long time and are asking whether it still fits — keep it, sell it, exchange it, hand off the upkeep, plan ahead, or handle probate.
+      </p>
+      <p>
+        So the first screen does one thing. It names that moment, asks one question, and offers a single way to talk. Under that, the page says what the conversation covers, that it takes about 20 minutes, and that no decision has to be made on the call.
+      </p>
+      <div class="callout">
+        <strong>Open Fog &amp; Cypress first.</strong> It feels the most local, the type is the easiest to read, and it stays clear of the blue realtor template and the cream brochure.
+      </div>
+    </section>
+
+    <section class="section" id="good">
+      <h2>What’s good about them</h2>
+      <div class="points">
+        <div class="point">
+          <h3>Readable without leaning in</h3>
+          <p>Body type is large. Secondary text still contrasts. Buttons are tall enough to tap. Fog uses Atkinson Hyperlegible, Sunroom uses Nunito Sans, Clear Desk uses Source Sans 3. The display faces are Fraunces, Literata, and Source Serif 4.</p>
+        </div>
+        <div class="point">
+          <h3>The ask is a conversation</h3>
+          <p>The hero button says let’s talk. Under it: “About 20 minutes · No decision required.” That line is the same on all three, so the difference you see is tone, not the offer.</p>
+        </div>
+        <div class="point">
+          <h3>The photograph carries the page</h3>
+          <p>The name sits on the photo, over a dark scrim, with the question on top. No badge, promo card, or home-value box shares that space.</p>
+        </div>
+        <div class="point">
+          <h3>Same story, three rooms</h3>
+          <p>The order matches: recognize the situation, see how a conversation goes, look at keep / sell / other paths, meet the advisor, then a last invitation to talk. Color, type, and photo are what change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directions">
+      <h2>The three directions</h2>
+      <p>Same story, different atmosphere. Open any direction live, or compare them in the gallery.</p>
+      <div class="dirs">
+        <a class="dir dir--fog" href="./pages/fog-and-cypress.html">
+          <div class="dir__swatch" aria-hidden="true"></div>
+          <div class="dir__body">
+            <div class="dir__meta">Recommended</div>
+            <h3>Fog &amp; Cypress</h3>
+            <p>Mist greens, bay blue CTAs, Fraunces + Atkinson Hyperlegible.</p>
+          </div>
+        </a>
+        <a class="dir dir--sun" href="./pages/sunroom-meeting.html">
+          <div class="dir__swatch" aria-hidden="true"></div>
+          <div class="dir__body">
+            <h3>Sunroom Meeting</h3>
+            <p>Daylight leaf greens, lake blue, Literata + Nunito Sans. Warmer, more conversational.</p>
+          </div>
+        </a>
+        <a class="dir dir--clear" href="./pages/clear-desk-advisor.html">
+          <div class="dir__swatch" aria-hidden="true"></div>
+          <div class="dir__body">
+            <h3>Clear Desk Advisor</h3>
+            <p>Ink, stone, signal blue, Source Serif 4 + Source Sans 3. Quiet professional clarity.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="made">
+      <h2>What went into it</h2>
+      <p>
+        This started from the current Property Conversations page and a short brief: long-term owners, families in a life change, and people helping with probate. We looked at other right-sizing and probate pages, then left out the looks that make every agent site feel the same — purple gradients, cream-and-terracotta brochures, and dark pages with a glow.
+      </p>
+      <ol class="process">
+        <li>Keep the offer in plain English: a conversation, then help alongside the advisors they already use.</li>
+        <li>Give the first screen one headline, one supporting line, and one main button. Say how long the call is.</li>
+        <li>Order the page as recognition, process, options, advisor, closing ask. Not a list of services.</li>
+        <li>Design three atmospheres on that same order: coastal fog, a daylight meeting, a quiet desk. Each has its own type and colors.</li>
+        <li>Set sizes and colors for older visitors, and build real pages you can click, not screenshots.</li>
+        <li>Put Fog first in the gallery, and say why on this page before asking anyone to pick a favorite.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="next">
+      <h2>What to decide next</h2>
+      <p>
+        Pick Fog, or name a piece to borrow: Sunroom’s warmer headline, or Clear Desk’s license and brokerage set beside the portrait. Then swap in the real advisor photo and a coastal picture, add a phone number, and connect “Let’s talk.” The order of the page stays.
+      </p>
+      <div class="actions">
+        <a class="btn" href="./gallery.html">Compare directions in the gallery</a>
+        <a class="btn btn--ghost" href="./pages/fog-and-cypress.html">Open Fog &amp; Cypress</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>Property Conversations · homepage design review (sample credentials)</div>
+    <div>Static GitHub Pages pack · Fog-first recommendation</div>
+  </footer>
+</body>
+</html>
